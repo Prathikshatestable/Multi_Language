@@ -18,4 +18,4 @@ node -e "
   const sev = ['critical', 'high', 'medium', 'low', 'warning'];
   sev.forEach(s => { if (Array.isArray(r[s])) console.log('[bearer]', s, r[s].length); });
   console.log('[bearer] report keys:', Object.keys(r).join(', '));
-"
+" 
