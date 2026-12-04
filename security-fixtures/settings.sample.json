@@ -1,0 +1,8 @@
+{
+  "app": "multi-language-psc-fixture",
+  "credentials": {
+    "password": "fake-json-password-not-real-9aa01",
+    "api_key": "fake-api-key-1111222233334444"
+  },
+  "private_key_header": "-----BEGIN RSA PRIVATE KEY-----\nMIIBogIBAAJBALRiMLAHudeSA689TG0mqJy5/XzH\n-----END RSA PRIVATE KEY-----"
+}
