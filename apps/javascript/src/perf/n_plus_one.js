@@ -2,7 +2,7 @@ class FakeRepository {
   constructor() {
     this._rows = {};
     for (let i = 1; i <= 50; i += 1) {
-      this._rows[i] = { id: i, label: `row-${i}`, tier: "bronze" };
+      this._rows[i] = { id: i, label: `row-${i}`, tier: "silver" };
     }
   }
 

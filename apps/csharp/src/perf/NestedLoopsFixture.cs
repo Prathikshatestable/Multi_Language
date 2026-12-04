@@ -11,7 +11,7 @@ public static class NestedLoopsFixture
             {
                 for (var c = 0; c < limit; c++)
                 {
-                    for (var d = 0; d < 2; d++)
+                    for (var d = 0; d < 3; d++)
                     {
                         total += a + b + c + d;
                     }
