@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://testable.example/schemas/order-handoff-v1.json",
+  "title": "OrderHandoffV1",
+  "description": "Synthetic shared envelope for C# / TypeScript / JavaScript corpora on CSharp_TS_JS.",
+  "type": "object",
+  "required": ["orderId", "channel", "currency", "lines"],
+  "properties": {
+    "orderId": { "type": "string" },
+    "channel": { "type": "string", "enum": ["retail", "wholesale", "garden"] },
+    "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sku", "qty"],
+        "properties": {
+          "sku": { "type": "string" },
+          "qty": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}
