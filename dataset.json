@@ -19,9 +19,36 @@
       "path": "apps/typescript"
     }
   },
-  "csharp": {},
-  "javascript": {},
-  "typescript": {},
+  "csharp": {
+    "path": "apps/csharp",
+    "language": "C#",
+    "version": "net8.0",
+    "sdk": "8.0.130",
+    "buildSystem": "MSBuild (dotnet)",
+    "solution": "apps/csharp/OrderKit.sln",
+    "build": "make build-csharp",
+    "test": "make test-csharp"
+  },
+  "javascript": {
+    "path": "apps/javascript",
+    "language": "JavaScript",
+    "nodeVersion": "20",
+    "packageManager": "npm",
+    "bundler": "vite",
+    "lockfile": "apps/javascript/package-lock.json",
+    "build": "make build-javascript",
+    "test": "make test-javascript"
+  },
+  "typescript": {
+    "path": "apps/typescript",
+    "language": "TypeScript",
+    "version": "5.9.3",
+    "nodeVersion": "22.23.2",
+    "packageManager": "bun (declared), npm lockfile also present",
+    "bundler": "esbuild",
+    "build": "make build-typescript",
+    "test": "make test-typescript"
+  },
   "integration": {
     "assessment": "Three apps under apps/ with shared order-handoff schema; root CI orchestrates native tests.",
     "contractSchema": "integration/contracts/order-handoff-v1.schema.json",
@@ -137,5 +164,10 @@
       ],
       "notes": "Completed 2026-12-04: PRs #15-#18 merged; #15 and #16 show GitHub APPROVED reviews before merge."
     }
+  },
+  "commands": {
+    "build": "make build",
+    "test": "make test",
+    "lint": "make lint"
   }
 }
