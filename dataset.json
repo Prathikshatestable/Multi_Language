@@ -2,6 +2,51 @@
   "branchId": "CSharp_TS_JS",
   "repository": "Multi_Language_Corpus_Tool_Triggering",
   "description": "Combined C#, JavaScript, and TypeScript tool-evaluation corpora on one branch.",
+  "corpusToolsWired": 96,
+  "platformExecution": {
+    "expectedCorpusToolTasks": 96,
+    "priorRunTaskCountNote": "Failures such as 'No package.json in workspace' and cyclonedx-npm on repository root came from scheduling Node corpora in a sandbox whose cwd was the monorepo root before root shims existed. Schedule javascript and typescript only under their apps/* workspace roots; do not duplicate manifests on the repository root.",
+    "rootWorkspaceShims": [
+      "package.json",
+      "package-lock.json",
+      "tsconfig.json",
+      "vitest.config.ts",
+      "pnpm-workspace.yaml"
+    ],
+    "inactiveManifestSuffixes": [".archived"],
+    "manifestScanRoots": {
+      "csharp": "apps/csharp/Tool Triggering (Synthetic Data)",
+      "javascript": "apps/javascript/Tool Triggering (Synthetic Data)",
+      "typescript": "apps/typescript/Tool Triggering (Synthetic Data)"
+    },
+    "analysisUnits": {
+      "csharp": {
+        "projectRoot": "apps/csharp",
+        "solution": "apps/csharp/OrderKit.sln",
+        "scheduleOnRepositoryRoot": false
+      },
+      "javascript": {
+        "projectRoot": "apps/javascript",
+        "packageJson": "apps/javascript/package.json",
+        "lockfiles": ["apps/javascript/package-lock.json"],
+        "scheduleOnRepositoryRoot": false
+      },
+      "typescript": {
+        "projectRoot": "apps/typescript",
+        "packageJson": "apps/typescript/package.json",
+        "tsconfig": "apps/typescript/tsconfig.json",
+        "lockfiles": ["apps/typescript/package-lock.json"],
+        "scheduleOnRepositoryRoot": false
+      },
+      "infrastructureAsCode": {
+        "scheduleOnRepositoryRoot": true,
+        "paths": ["infra/security-fixtures"]
+      },
+      "secretsAndSoc2": {
+        "scheduleOnRepositoryRoot": true
+      }
+    }
+  },
   "sources": {
     "csharp": {
       "repository": "https://github.com/Benny-Testable/pure-csharp",

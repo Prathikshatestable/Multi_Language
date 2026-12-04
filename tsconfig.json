@@ -1,0 +1,15 @@
+{
+  "extends": "./apps/typescript/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "apps/typescript",
+    "baseUrl": "apps/typescript"
+  },
+  "include": [
+    "apps/typescript/packages/**/*.ts",
+    "apps/typescript/services/**/*.ts",
+    "apps/typescript/tests/**/*.ts",
+    "apps/typescript/packages/domain/src/perf/**/*.ts",
+    "apps/typescript/compliance-fixtures/**/*.ts",
+    "apps/typescript/vitest.config.ts"
+  ]
+}

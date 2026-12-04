@@ -18,6 +18,11 @@
   "toolRosterVersion": "js-roster-v2-2026-09-17",
   "uniqueMetrics": 103,
   "toolsWired": 24,
+  "monorepo": {
+    "parentBranchId": "CSharp_TS_JS",
+    "workspaceRoot": "apps/javascript",
+    "scheduleOnRepositoryRoot": false
+  },
   "toolsActive": 16,
   "toolsDark": 8,
   "toolsActiveDetail": [

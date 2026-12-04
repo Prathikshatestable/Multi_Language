@@ -1,4 +1,6 @@
 {
+  "workspace_root": "apps/csharp",
+  "analysis_units": ["apps/csharp"],
   "tool": "Dolos",
   "slug": "dolos",
   "kind": "standalone",

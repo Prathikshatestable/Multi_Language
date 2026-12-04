@@ -9,6 +9,8 @@ architecture: "Microservices"
 module: "workspace"
 package_manager: "npm"
 bundler: "esbuild"
+workspace_root: apps/typescript
+analysis_units: [apps/typescript]
 project: packages/domain/package.json
 tests: tests/
 tools_project: "Tool Triggering (Synthetic Data)/"

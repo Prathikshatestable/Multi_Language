@@ -23,6 +23,11 @@
     "services/*"
   ],
   "toolsWired": 53,
+  "monorepo": {
+    "parentBranchId": "CSharp_TS_JS",
+    "workspaceRoot": "apps/typescript",
+    "scheduleOnRepositoryRoot": false
+  },
   "bundlerNote": "esbuild 0.28.2 standalone (current major, engines >=18). Transform and linker are both esbuild.",
   "coveragePrimary": "c8",
   "coverageCrossCheck": "nyc + ts-node",

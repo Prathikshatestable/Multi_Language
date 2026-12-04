@@ -1,5 +1,10 @@
 {
   "branch": "CS_VNET8_SDKMSBUILD_CPM_MICRO",
+  "monorepo": {
+    "parentBranchId": "CSharp_TS_JS",
+    "workspaceRoot": "apps/csharp",
+    "scheduleOnRepositoryRoot": false
+  },
   "family": "net8",
   "targetFramework": "net8.0",
   "netLabel": ".NET 8",

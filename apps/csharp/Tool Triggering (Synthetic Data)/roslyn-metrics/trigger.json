@@ -1,4 +1,6 @@
 {
+  "workspace_root": "apps/csharp",
+  "analysis_units": ["apps/csharp"],
   "tool": "Roslyn analyzers (cognitive complexity)",
   "slug": "roslyn-metrics",
   "kind": "analyzer",

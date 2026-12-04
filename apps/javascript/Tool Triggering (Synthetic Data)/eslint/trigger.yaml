@@ -6,6 +6,8 @@ block: Lint / Rule Violations
 branch: JS_V20_VITE_NPM_MONO
 node_family: "20"
 node_version: "20.20.2"
+workspace_root: apps/javascript
+analysis_units: [apps/javascript]
 pin: eslint@10.10.0
 status: active
 measured: false
