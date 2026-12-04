@@ -112,7 +112,7 @@
       }
     },
     "soc2GitHubProcess": {
-      "status": "pending",
+      "status": "complete",
       "requiredPullRequests": [
         {
           "role": "teammate_approve_before_merge",
@@ -135,7 +135,7 @@
           "title": "PSC: root CI, integration contract, dataset appendix"
         }
       ],
-      "notes": "Set status to complete after all four PRs are merged and #15/#16 show GitHub APPROVED reviews before merge."
+      "notes": "Completed 2026-12-04: PRs #15-#18 merged; #15 and #16 show GitHub APPROVED reviews before merge."
     }
   }
 }
