@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace OrderKit.Perf;
 
 public sealed class FakeRowRepository

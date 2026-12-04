@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace OrderKit.Perf;
 
 public static class AllocationInLoopFixture
