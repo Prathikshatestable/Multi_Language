@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# data-flow runner -- branch TS-152 (Node 22, bun, Microservices).
+# data-flow runner -- branch TS-152 (Node 22, npm, Microservices).
 # TypeScript replacement for the former red-dragon driver (Python >= 3.13, uv, a git clone of red-dragon). It uses the
 # TypeScript compiler API instead and is a different, flow-insensitive analysis -- see dataflow.ts for the differences.
 set -euo pipefail

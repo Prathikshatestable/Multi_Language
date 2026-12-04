@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://testable.example/schemas/price-quote-v1.json",
+  "title": "PriceQuoteV1",
+  "description": "Reply of the TS gateway (POST /orders/quote) after the C# pricing host priced an order-handoff-v1 request.",
+  "type": "object",
+  "required": ["orderId", "channel", "currency", "lineCount", "subtotalCents", "totalCents", "pricedBy", "gateway"],
+  "properties": {
+    "orderId": { "type": "string" },
+    "channel": { "type": "string", "enum": ["retail", "wholesale", "garden"] },
+    "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+    "lineCount": { "type": "integer", "minimum": 1 },
+    "subtotalCents": { "type": "integer", "minimum": 0 },
+    "totalCents": { "type": "integer", "minimum": 0 },
+    "pricedBy": { "type": "string", "const": "csharp/OrderKit.PricingService" },
+    "gateway": { "type": "string", "const": "typescript" }
+  }
+}

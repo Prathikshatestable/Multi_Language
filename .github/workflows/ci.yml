@@ -1,10 +1,16 @@
 name: CSharp_TS_JS monorepo CI
 
+# The only workflow file for the three apps. GitHub runs workflows from the
+# root .github/ only, so the old apps/*/.github copies never ran; their jobs
+# live here now. Fixture tests are hard gates; the tool-roster steps report
+# but never fail the build (a tool that cannot run on the runner exits 3/4).
+
 on:
   push:
     branches: [CSharp_TS_JS]
   pull_request:
     branches: [CSharp_TS_JS]
+  workflow_dispatch:
 
 jobs:
   javascript-tests:
@@ -16,11 +22,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "20.20.2"
       # --ignore-scripts: the dolos parser's node-gyp build fails on the runner's
       # Python, and no fixture test needs that native module.
       - run: npm ci --ignore-scripts
       - run: npm test -- --grep "perf partial|compliance partial"
+      - name: Full test suite (report only)
+        continue-on-error: true
+        run: npm test
 
   csharp-tests:
     runs-on: ubuntu-latest
@@ -29,10 +38,37 @@ jobs:
         working-directory: apps/csharp
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # PyDriller, git-churn and hotspot tools need real history
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "8.0.x"
-      - run: dotnet test OrderKit.sln --filter "FullyQualifiedName~PerfPartialTests|FullyQualifiedName~CompliancePartialTests"
+          global-json-file: apps/csharp/global.json
+      - run: dotnet restore OrderKit.sln
+      - run: dotnet build OrderKit.sln -c Release --no-restore
+      - run: dotnet test OrderKit.sln -c Release --no-build --filter "FullyQualifiedName~PerfPartialTests|FullyQualifiedName~CompliancePartialTests"
+      - name: Full test suite with coverage
+        run: dotnet test OrderKit.sln -c Release --no-build --collect:"XPlat Code Coverage" --results-directory reports/tests
+
+      # ToolRunner lives in its own repository (a third .csproj here would change
+      # the platform's project count) and runs against this checkout.
+      - uses: actions/checkout@v4
+        with:
+          repository: VISVANTHA/pure-csharp-toolrunner
+          path: _toolrunner
+      - name: Tool roster (check, verify, run)
+        continue-on-error: true
+        working-directory: ${{ github.workspace }}
+        env:
+          REPO_ROOT: ${{ github.workspace }}/apps/csharp
+        run: |
+          dotnet run --project _toolrunner/ToolRunner -- --check
+          dotnet run --project _toolrunner/ToolRunner -- --verify
+          dotnet run --project _toolrunner/ToolRunner -- --run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-csharp
+          path: apps/csharp/reports/
 
   typescript-tests:
     runs-on: ubuntu-latest
@@ -41,9 +77,50 @@ jobs:
         working-directory: apps/typescript
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-      - run: npm install -g bun
-      - run: bun install
-      - run: bunx mocha tests/perf/psc-partial.perf.spec.ts tests/compliance-partial.spec.ts
+          node-version: "22.23.2"
+      - run: npm ci --no-audit --no-fund
+      - run: npx mocha tests/perf/psc-partial.perf.spec.ts tests/compliance-partial.spec.ts
+      - name: Type check and emit
+        run: bash "Tool Triggering (Synthetic Data)/typescript/run_tsc.sh"
+      - name: Full test suite
+        run: bash "Tool Triggering (Synthetic Data)/mocha/run_mocha.sh"
+      - name: Tool roster (report only)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          T="Tool Triggering (Synthetic Data)"
+          node_modules/.bin/ts-node "$T/tool_integration.ts" --verify || true
+          for s in esbuild/run_esbuild.sh c8/run_c8.sh nyc/run_nyc.sh vitest/run_vitest.sh \
+                   eslint/run_eslint.sh biome/run_biome.sh sonarjs/run_sonarjs.sh security/run_security.sh \
+                   jscpd/run_jscpd.sh ts-prune/run_ts_prune.sh knip/run_knip.sh madge/run_madge.sh \
+                   dependency-cruiser/run_depcruise.sh fast-check/run_fastcheck.sh cdxgen/run_cdxgen.sh \
+                   npm-audit/run_npm_audit.sh ncu/run_ncu.sh opentelemetry/run_otel.sh; do
+            echo "::group::$s"; bash "$T/$s" || echo "[roster] $s exited $?"; echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-typescript
+          path: |
+            apps/typescript/reports/
+            apps/typescript/coverage/
+            apps/typescript/coverage-nyc/
+
+  # Real cross-language calls: JS client -> TS gateway -> C# pricing (OrderKit).
+  integration-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: apps/csharp/global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.2"
+      - run: dotnet build integration/csharp-pricing-host/PricingHost.csproj -c Release
+      - run: node --test integration/tests/*.test.mjs

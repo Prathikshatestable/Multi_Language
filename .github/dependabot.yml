@@ -1,0 +1,21 @@
+# One Dependabot config for the whole repository (GitHub reads only this one).
+# Replaces apps/csharp/.github/dependabot.yml and apps/typescript/.github/dependabot.yml.
+version: 2
+updates:
+  - package-ecosystem: "nuget"
+    directory: "/apps/csharp"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "npm"
+    directory: "/apps/typescript"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+  - package-ecosystem: "npm"
+    directory: "/apps/javascript"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

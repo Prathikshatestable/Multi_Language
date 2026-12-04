@@ -2,7 +2,7 @@
 # --ignore-scripts on the JavaScript install: the dolos parser's node-gyp build
 # needs a toolchain no fixture test uses.
 .PHONY: all build build-csharp build-javascript build-typescript \
-        test test-csharp test-javascript test-typescript lint clean
+        test test-csharp test-javascript test-typescript test-integration lint clean
 
 all: build
 
@@ -17,7 +17,7 @@ build-javascript:
 build-typescript:
 	cd apps/typescript && npm ci && npm run build
 
-test: test-csharp test-javascript test-typescript
+test: test-csharp test-javascript test-typescript test-integration
 
 test-csharp:
 	cd apps/csharp && dotnet test OrderKit.sln -c Release
@@ -27,6 +27,11 @@ test-javascript:
 
 test-typescript:
 	cd apps/typescript && npm test
+
+# Real REST chain: JS client -> TS gateway -> C# pricing host (needs Node 22.18+).
+test-integration:
+	dotnet build integration/csharp-pricing-host/PricingHost.csproj -c Release
+	node --test integration/tests/*.test.mjs
 
 lint:
 	cd apps/javascript && npm run lint

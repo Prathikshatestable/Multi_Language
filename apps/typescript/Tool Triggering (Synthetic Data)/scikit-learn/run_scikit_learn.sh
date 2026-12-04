@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# defect-risk runner -- branch TS-152 (Node 22, bun, Microservices).
+# defect-risk runner -- branch TS-152 (Node 22, npm, Microservices).
 # TypeScript port of the former scikit-learn wrapper: no Python, no virtualenv, no pip. See defect_probability.ts for
 # what differs from the scikit-learn version (own isolation forest; no supervised branch).
 set -euo pipefail

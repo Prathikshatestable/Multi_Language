@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# monocart-coverage-reports runner -- branch TS-152 (Node 22, bun, Microservices).
+# monocart-coverage-reports runner -- branch TS-152 (Node 22, npm, Microservices).
 set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO_ROOT"

@@ -44,7 +44,7 @@
     "language": "TypeScript",
     "version": "5.9.3",
     "nodeVersion": "22.23.2",
-    "packageManager": "bun (declared), npm lockfile also present",
+    "packageManager": "npm",
     "bundler": "esbuild",
     "build": "make build-typescript",
     "test": "make test-typescript"
@@ -53,7 +53,19 @@
     "assessment": "Three apps under apps/ with shared order-handoff schema; root CI orchestrates native tests.",
     "contractSchema": "integration/contracts/order-handoff-v1.schema.json",
     "rootCiWorkflow": ".github/workflows/ci.yml",
-    "mergeReport": "MERGE_REPORT.md"
+    "mergeReport": "MERGE_REPORT.md",
+    "flow": "JS client -> TS gateway (POST /orders/quote) -> C# pricing host (POST /price, OrderKit.PricingService)",
+    "contracts": [
+      "integration/contracts/order-handoff-v1.schema.json",
+      "integration/contracts/price-quote-v1.schema.json"
+    ],
+    "javascriptClient": "integration/js-client/client.js",
+    "typescriptGateway": "integration/ts-gateway/server.ts",
+    "csharpHost": "integration/csharp-pricing-host/PricingHost.csproj",
+    "tests": "integration/tests/cross-language.test.mjs",
+    "testCount": 5,
+    "command": "make test-integration",
+    "ciJob": "integration-tests"
   },
   "expectedFindingsAppendix": {
     "addedOnBranch": "CSharp_TS_JS",
@@ -168,6 +180,7 @@
   "commands": {
     "build": "make build",
     "test": "make test",
-    "lint": "make lint"
+    "lint": "make lint",
+    "testIntegration": "make test-integration"
   }
 }

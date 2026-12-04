@@ -26,7 +26,7 @@ const TOOLS_DIR = path.join(REPO_ROOT, "Tool Triggering (Synthetic Data)");
 export const NODE_TARGET = "22";
 export const TYPESCRIPT_VERSION = "5.9.3";
 export const BUNDLER_NAME = "esbuild";
-export const PACKAGE_MANAGER = "bun";
+export const PACKAGE_MANAGER = "npm";
 export const ARCHITECTURE = "Microservices";
 
 interface Wiring {

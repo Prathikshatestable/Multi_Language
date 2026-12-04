@@ -1,7 +1,7 @@
 ﻿# TypeScript Order Platform -- Microservices (TS_V22_ESBUILD_BUN_MICRO)
 
 Tool-evaluation repository for **Node 22**, bundled with **esbuild**,
-managed with **bun**, in a **Microservices** layout.
+managed with **npm**, in a **Microservices** layout.
 
 This is branch **TS_V22_ESBUILD_BUN_MICRO** of the consolidated `typescript-corpus` repository, which holds all 216 TypeScript branches across every Node version, bundler, package manager and architecture combination in this corpus.
 
@@ -13,7 +13,7 @@ This is branch **TS_V22_ESBUILD_BUN_MICRO** of the consolidated `typescript-corp
 - **Architecture:** Microservices
 - **Module layout:** workspace
 - **Bundler:** esbuild 0.28.2 (esbuild transform and linker)
-- **Package manager:** bun 1.3.13
+- **Package manager:** npm 10.9.4 (ships with Node 22)
 - **Source root:** `packages/domain/src`
 
 Each tool is pinned to the release that was resolved for Node 22; `dataset.json`
@@ -37,7 +37,7 @@ real Node 22.23.2 interpreter. None was written from memory.
 | @typescript-eslint | 8.68.0 | cdxgen | 12.8.4 |
 | eslint-plugin-sonarjs | 4.2.0 | ORT (cdxgen licence proxy) | n/a |
 | eslint-plugin-security | 4.0.1 | npm-check-updates | 23.1.0 |
-| eslint-scope | 9.1.2 | bun audit / ls | 1.3.13 |
+| eslint-scope | 9.1.2 | npm audit / ls | 10.9.4 |
 | jscpd | 5.0.16 | OpenTelemetry sdk-node | 0.221.0 |
 | Grype | v0.110.0 (binary) | Lizard | pip |
 | git-history (TS port of pydriller) | git CLI | GitHub Advisories + API | REST |
@@ -69,16 +69,15 @@ Declaring any of these would have produced a metric that cannot be computed.
 ## Build
 
 ```bash
-# bun is a standalone binary, not an npm package -- see Tool Triggering (Synthetic Data)/npm-audit/run_npm_audit.sh
-bun install --frozen-lockfile
-bun run build
-bun run bundle
+npm ci
+npm run build
+npm run bundle
 ```
 
-The repository also commits `package-lock.json`. The Testable platform installs dependencies from pnpm, yarn or npm lockfiles only, so it uses the npm one (`npm ci`). For the same reason the services declare workspace packages as `"*"`, which npm and bun both link, instead of `workspace:*`, which npm rejects. After changing a dependency, update both lockfiles: `bun install` and `npm install --package-lock-only`.
+The committed lockfile is `package-lock.json`; `npm ci` installs it frozen. The services declare workspace packages as `"*"`, which npm links, instead of `workspace:*`, which npm rejects. After changing a dependency, run `npm install` and commit the updated lockfile.
 
-`bun run build` type-checks with `tsc --noEmit` and emits CommonJS + declarations to
-`dist/`; `bun run bundle` then bundles with **esbuild 0.28.2 (esbuild transform and linker)** and **executes the bundle**.
+`npm run build` type-checks with `tsc --noEmit` and emits CommonJS + declarations to
+`dist/`; `npm run bundle` then bundles with **esbuild 0.28.2 (esbuild transform and linker)** and **executes the bundle**.
 Emitting is not proof; running it is.
 
 ## Run
@@ -97,8 +96,8 @@ node dist/services/pricing-service/src/index.js
 ## Test
 
 ```bash
-bun run test        # mocha over tests/
-bun run coverage    # c8 (primary) AND nyc + ts-node (cross-check)
+npm test            # mocha over tests/
+npm run coverage    # c8 (primary) AND nyc + ts-node (cross-check)
 ```
 
 Both coverage tools must report non-zero. They deliberately disagree: c8 reads
@@ -210,7 +209,7 @@ This branch carries planted test data so each Testable whitebox metric has somet
 | Pre-commit hook configuration | `.pre-commit-config.yaml` | Pre-Commit Secret Prevention | 0 |
 | Circular imports | `cycle-a.ts`, `cycle-b.ts`, `scripts/cycle-a.cjs`, `scripts/cycle-b.cjs` | Circular Dependency Detection | 70 |
 | Invented student records | `student-pii-fixture.ts`, `docs/student-records.md` | PII in Codebase Detection | 0 |
-| Old vulnerable dependency pins and one unused package (`left-pad`) | `package.json`, `bun.lock` | Dependency Risk (SCA): Vulnerability and Outdated Dependency Detection, Unused Dependency Detection | 111 and 0 |
+| Old vulnerable dependency pins and one unused package (`left-pad`) | `package.json`, `package-lock.json` | Dependency Risk (SCA): Vulnerability and Outdated Dependency Detection, Unused Dependency Detection | 111 and 0 |
 | Dependabot, Renovate and a scheduled security workflow | `.github/dependabot.yml`, `renovate.json`, `.github/workflows/scheduled-security.yml` | Continuous Dependency Monitoring | - |
 | Tests that run the planted code | `tests/analysis.spec.ts`, `tests/analysis-extra.spec.ts` | Statement, Branch, Path and Data Flow coverage, Mutation Score | - |
 | Performance tests | `tests/perf/throughput.perf.spec.ts` | Performance Test Code Coverage | - |
