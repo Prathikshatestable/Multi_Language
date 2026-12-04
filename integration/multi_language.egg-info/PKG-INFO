@@ -1,0 +1,115 @@
+Metadata-Version: 2.4
+Name: multi-language
+Version: 1.0.0
+Summary: Integrated Python (OrderLab) + cJSON C library monorepo
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+
+# Multi_Language
+
+A **unified** Python + C monorepo: the **OrderLab** Python corpus calls the **cJSON** C library through **ctypes** bindings built from `cjson-ccpp-golden/`.
+
+## Architecture
+
+```
+Multi_Language/
+├── CMakeLists.txt              # Builds shared libcjson from cjson-ccpp-golden/cJSON.c
+├── integration/multilang_cjson # ctypes bridge (parse_json_object, parse_json_text)
+├── python-corpus/              # OrderLab Python corpus (unchanged layout)
+│   └── packages/domain/src/orderlab/platform/cjson_native.py  # uses ctypes bridge
+├── cjson-ccpp-golden/          # Upstream cJSON sources, CMake tests, fixtures
+├── scripts/build_native.*      # Root native build
+└── .github/workflows/ci.yml    # Build libcjson + Python + cJSON tests
+```
+
+**Integration path:** Python → `multilang_cjson.bridge` → `ctypes` → **libcjson** (compiled from `cjson-ccpp-golden/cJSON.c`) → JSON parse/print.
+
+See [MERGE_REPORT.md](./MERGE_REPORT.md) for merge provenance and duplicate analysis.
+
+## Prerequisites
+
+- **Python** 3.12+
+- **CMake** 3.16+
+- **C compiler** (GCC, Clang, or MSVC)
+- On Linux CI: `cmake`, `gcc`
+
+## Build (root)
+
+### Linux / macOS
+
+```bash
+./scripts/build_native.sh
+# -> build/lib/libcjson.so (or .dylib on macOS)
+```
+
+### Windows (PowerShell)
+
+```powershell
+.\scripts\build_native.ps1
+# -> build\lib\cjson.dll
+```
+
+Alternatively:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+## Install Python packages (corpus + integration)
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pip install -r python-corpus/requirements-dev.txt
+```
+
+## Run tests (from repository root)
+
+```bash
+# Integration + OrderLab cJSON hook tests (requires libcjson)
+python -m pytest integration/tests python-corpus/tests/test_cjson_native_integration.py
+
+# Full Python corpus test suite
+python -m pytest python-corpus/tests
+
+# Upstream cJSON C tests (under cjson-ccpp-golden)
+make test-cjson-upstream
+```
+
+Or use the Makefile:
+
+```bash
+make native      # build libcjson
+make test        # build + pytest (all configured paths in pyproject.toml)
+```
+
+## Example: Python calling C
+
+```python
+from multilang_cjson.bridge import parse_json_object
+
+data = parse_json_object('{"standard": 0.0, "gold": 0.1}')
+print(data["gold"])  # 0.1  (parsed by cJSON in C)
+```
+
+OrderLab entry point:
+
+```python
+from orderlab.platform.cjson_native import load_tier_discounts
+
+tiers = load_tier_discounts('{"standard": 0.0, "gold": 0.1}')
+```
+
+## Components
+
+| Path | Role |
+|------|------|
+| `python-corpus/` | [python-corpus-testing-](https://github.com/Nandhini-Testable/python-corpus-testing-) @ `PY_V312_SETUPTOOLS_PIP_MICRO_130_METRICS` |
+| `cjson-ccpp-golden/` | [cjson-ccpp-golden](https://github.com/Prathikshatestable/cjson-ccpp-golden) @ `master` |
+| `integration/` | ctypes bindings and cross-language tests |
+
+## Default branch
+
+**`PY_C_CPP`** (replaces `Python_C/CPP` slash branch for URL/tooling compatibility).

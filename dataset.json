@@ -21,5 +21,115 @@
   },
   "csharp": {},
   "javascript": {},
-  "typescript": {}
+  "typescript": {},
+  "integration": {
+    "assessment": "Three apps under apps/ with shared order-handoff schema; root CI orchestrates native tests.",
+    "contractSchema": "integration/contracts/order-handoff-v1.schema.json",
+    "rootCiWorkflow": ".github/workflows/ci.yml",
+    "mergeReport": "MERGE_REPORT.md"
+  },
+  "expectedFindingsAppendix": {
+    "addedOnBranch": "CSharp_TS_JS",
+    "fixturePullRequests": [
+      "https://github.com/Prathikshatestable/Multi_Language/pull/15",
+      "https://github.com/Prathikshatestable/Multi_Language/pull/16",
+      "https://github.com/Prathikshatestable/Multi_Language/pull/17"
+    ],
+    "performance": {
+      "csharp": {
+        "root": "apps/csharp/src/perf",
+        "partialTests": "apps/csharp/tests/OrderKit.Tests/PerfPartialTests.cs",
+        "scenarios": [
+          "n_plus_one",
+          "nested_loops",
+          "allocation_in_loop",
+          "race_condition",
+          "high_complexity",
+          "circular_dependency",
+          "unused_imports"
+        ]
+      },
+      "javascript": {
+        "root": "apps/javascript/src/perf",
+        "partialTests": "apps/javascript/tests/perf_partial.test.js",
+        "scenarios": [
+          "n_plus_one",
+          "nested_loops",
+          "allocation_in_loop",
+          "race_condition",
+          "high_complexity",
+          "circular_dependency",
+          "unused_imports"
+        ]
+      },
+      "typescript": {
+        "root": "apps/typescript/packages/domain/src/perf",
+        "partialTests": "apps/typescript/tests/perf/psc-partial.perf.spec.ts",
+        "scenarios": [
+          "n_plus_one",
+          "nested_loops",
+          "allocation_in_loop",
+          "race_condition",
+          "high_complexity",
+          "circular_dependency",
+          "unused_imports"
+        ]
+      }
+    },
+    "securityRepositoryWide": {
+      "secretScanFixtures": "security-fixtures/config.sample.env",
+      "secretScanJson": "security-fixtures/settings.sample.json",
+      "secretsBaseline": ".secrets.baseline",
+      "baselineApprovesOnly": "AWS Access Key sample in security-fixtures/config.sample.env",
+      "stillDetectable": [
+        "security-fixtures/settings.sample.json private key and passwords",
+        "security-fixtures/config.sample.env ADMIN_PASSWORD, ORDERLAB_API_KEY, ROTATION_TOKEN"
+      ],
+      "historicalSecret": "security-fixtures/history_leak.sample.txt added then deleted on feat/psc-security-iac-baseline",
+      "iacTerraform": [
+        "infra/security-fixtures/sg_open_ssh.tf",
+        "infra/security-fixtures/sg_open_rdp.tf",
+        "infra/security-fixtures/s3_unencrypted_public.tf"
+      ],
+      "iacKubernetes": "infra/security-fixtures/k8s_privileged_root.yaml"
+    },
+    "complianceFerpaCoppa": {
+      "csharp": {
+        "root": "apps/csharp/compliance-fixtures",
+        "studentData": "apps/csharp/compliance-fixtures/students.sample.json",
+        "piiLogging": "apps/csharp/compliance-fixtures/StudentLogger.cs"
+      },
+      "javascript": {
+        "root": "apps/javascript/compliance-fixtures",
+        "studentData": "apps/javascript/compliance-fixtures/students.sample.json",
+        "piiLogging": "apps/javascript/compliance-fixtures/student_logger.js"
+      },
+      "typescript": {
+        "root": "apps/typescript/compliance-fixtures",
+        "studentData": "apps/typescript/compliance-fixtures/students.sample.json",
+        "piiLogging": "apps/typescript/compliance-fixtures/student_logger.ts"
+      }
+    },
+    "soc2GitHubProcess": {
+      "status": "pending",
+      "requiredPullRequests": [
+        {
+          "role": "teammate_approve_before_merge",
+          "url": "https://github.com/Prathikshatestable/Multi_Language/pull/15",
+          "title": "PSC: performance fixtures (C#, JS, TS)"
+        },
+        {
+          "role": "teammate_approve_before_merge",
+          "url": "https://github.com/Prathikshatestable/Multi_Language/pull/16",
+          "title": "PSC: security fixtures, IaC, secrets baseline"
+        },
+        {
+          "role": "merge_without_review",
+          "url": "https://github.com/Prathikshatestable/Multi_Language/pull/17",
+          "title": "PSC: compliance fixtures (C#, JS, TS)"
+        }
+      ],
+      "notes": "Fourth PR (integration, root CI, dataset appendix) opens as #18. Set status to complete after all four PRs are merged and #15/#16 show GitHub APPROVED reviews before merge."
+    }
+  }
 }

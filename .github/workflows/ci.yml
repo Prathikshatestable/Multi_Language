@@ -1,0 +1,48 @@
+name: CSharp_TS_JS monorepo CI
+
+on:
+  push:
+    branches: [CSharp_TS_JS]
+  pull_request:
+    branches: [CSharp_TS_JS]
+
+jobs:
+  javascript-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/javascript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+      - run: npm test
+
+  csharp-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/csharp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet test OrderKit.sln --filter "FullyQualifiedName~PerfPartialTests|FullyQualifiedName~CompliancePartialTests"
+
+  typescript-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/typescript
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install -g bun
+      - run: bun install
+      - run: bunx mocha tests/perf/psc-partial.perf.spec.ts tests/compliance-partial.spec.ts

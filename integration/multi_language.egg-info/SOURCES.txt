@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+integration/multi_language.egg-info/PKG-INFO
+integration/multi_language.egg-info/SOURCES.txt
+integration/multi_language.egg-info/dependency_links.txt
+integration/multi_language.egg-info/requires.txt
+integration/multi_language.egg-info/top_level.txt
+integration/multilang_cjson/__init__.py
+integration/multilang_cjson/_native.py
+integration/multilang_cjson/bridge.py
+integration/multilang_cjson/py.typed
