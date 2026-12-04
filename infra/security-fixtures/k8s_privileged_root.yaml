@@ -1,0 +1,13 @@
+# Synthetic Kubernetes manifest — privileged root pod (fixture only).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: psc-fixture-privileged-root
+spec:
+  containers:
+    - name: fixture
+      image: alpine:3.20
+      securityContext:
+        privileged: true
+        runAsUser: 0
+        runAsNonRoot: false
