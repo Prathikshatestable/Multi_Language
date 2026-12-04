@@ -17,7 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: npm install
+      # --ignore-scripts: the dolos parser's node-gyp build fails on the runner's
+      # Python, and no fixture test needs that native module.
+      - run: npm ci --ignore-scripts
       - run: npm test -- --grep "perf partial|compliance partial"
 
   csharp-tests:
