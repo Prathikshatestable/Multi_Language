@@ -1,2 +1,0 @@
-# Synthetic historical secret (removed from HEAD; retained in git history for scanning)
-ROTATION_LEAK_TOKEN=fake-history-only-token-77ac9be40f38395d
