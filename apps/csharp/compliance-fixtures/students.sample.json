@@ -1,0 +1,18 @@
+[
+  {
+    "studentId": "STU-90001",
+    "fullName": "Alex Rivera",
+    "email": "alex.rivera@example-school.org",
+    "phone": "555-010-4499",
+    "dateOfBirth": "2009-03-14",
+    "ssn": "000-12-3456"
+  },
+  {
+    "studentId": "STU-90002",
+    "fullName": "Jamie Lee",
+    "email": "jamie.lee@example-school.org",
+    "phone": "555-010-5501",
+    "dateOfBirth": "2010-07-02",
+    "ssn": "000-98-7654"
+  }
+]

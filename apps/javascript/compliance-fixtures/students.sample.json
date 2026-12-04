@@ -1,0 +1,10 @@
+[
+  {
+    "studentId": "STU-70001",
+    "fullName": "Pat Morgan",
+    "email": "pat.morgan@example-school.org",
+    "phone": "555-010-2210",
+    "dateOfBirth": "2008-11-03",
+    "ssn": "000-12-3456"
+  }
+]
