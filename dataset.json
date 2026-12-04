@@ -33,7 +33,8 @@
     "fixturePullRequests": [
       "https://github.com/Prathikshatestable/Multi_Language/pull/15",
       "https://github.com/Prathikshatestable/Multi_Language/pull/16",
-      "https://github.com/Prathikshatestable/Multi_Language/pull/17"
+      "https://github.com/Prathikshatestable/Multi_Language/pull/17",
+      "https://github.com/Prathikshatestable/Multi_Language/pull/18"
     ],
     "performance": {
       "csharp": {
@@ -127,9 +128,14 @@
           "role": "merge_without_review",
           "url": "https://github.com/Prathikshatestable/Multi_Language/pull/17",
           "title": "PSC: compliance fixtures (C#, JS, TS)"
+        },
+        {
+          "role": "merge_without_review",
+          "url": "https://github.com/Prathikshatestable/Multi_Language/pull/18",
+          "title": "PSC: root CI, integration contract, dataset appendix"
         }
       ],
-      "notes": "Fourth PR (integration, root CI, dataset appendix) opens as #18. Set status to complete after all four PRs are merged and #15/#16 show GitHub APPROVED reviews before merge."
+      "notes": "Set status to complete after all four PRs are merged and #15/#16 show GitHub APPROVED reviews before merge."
     }
   }
 }
